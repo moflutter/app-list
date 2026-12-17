@@ -1,32 +1,25 @@
-for (const button of document.querySelectorAll('[data-loop]')) {
-  const image = button.previousElementSibling;
-  const poster = image.src;
-  button.hidden = false;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  function stop() {
-    image.src = poster;
-    button.textContent = 'Play';
-    button.setAttribute('aria-pressed', 'false');
+if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
+  const previews = document.querySelectorAll('[data-loop]');
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (isIntersecting && !reducedMotion.matches) {
+        target.src = target.dataset.loop;
+        observer.unobserve(target);
+      }
+    }
+  });
+
+  function updateMotion() {
+    observer.disconnect();
+    for (const image of previews) {
+      if (reducedMotion.matches) image.src = image.dataset.poster;
+      else observer.observe(image);
+    }
   }
 
-  button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') {
-      stop();
-      return;
-    }
-
-    button.setAttribute('aria-pressed', 'true');
-    button.textContent = 'Cancel';
-    image.src = button.dataset.loop;
-  });
-
-  image.addEventListener('load', () => {
-    if (image.src !== poster) button.textContent = 'Stop';
-  });
-
-  image.addEventListener('error', () => {
-    if (image.src === poster) return;
-    stop();
-    button.textContent = 'Retry';
-  });
+  for (const image of previews) image.dataset.poster = image.src;
+  reducedMotion.addEventListener('change', updateMotion);
+  updateMotion();
 }
