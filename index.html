@@ -1,142 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>The Sylph’s Adventure Series</title>
-
-  <!-- 修正済みのCSSファイルを読み込み -->
-  <link rel="stylesheet" href="concrete_background.css" />
-  <link rel="stylesheet" href="light_concrete_background.css" />
-  <link rel="stylesheet" href="animated_gradient.css">
-  <link rel="stylesheet" href="static_gradient.css">
-
-  <style>
-    body {
-      font-family: sans-serif;
-      margin: 0;
-      padding: 20px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      text-align: center;
-      background-image: url('jpgrey1.jpg');
-    }
-
-    h1, h2, p {
-      text-align: center;
-    }
-
-    .app-section {
-      margin-top: 30px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .app {
-      background: var(--app-bg, ghostwhite); /* ← 外部から上書きできるようにする手法 */
-      margin-bottom: 40px;
-      padding: 20px;
-      width: 90%;
-      max-width: 600px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      border-radius: 12px;
-      opacity: 0;
-      transform: translateY(20px);
-      animation: fadeInUp 1s forwards;
-    }
-
-    img.app-icon {
-      width: 128px;
-      height: 128px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      margin-top: 10px;
-    }
-
-    .store-buttons {
-      margin-top: 20px;
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .store-buttons img {
-      width: auto;
-      height: 60px;
-    }
-
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 24px;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games &amp; Utilities · Motoki Furusawa</title>
+  <link rel="stylesheet" href="catalog.css">
+  <script defer src="preview.js"></script>
 </head>
 <body>
-  <h1 class="static-gradient-text">The Sylph’s Adventure Series</h1>
-  <p>Simple, lightweight games you can enjoy anytime.</p>
-
-    <div class="app-section">
-    <div class="app">
-      <h2 class="animated-gradient-text">INTENT CHESS</h2>
-      <img class="app-icon" src="playstore.png" alt="INTENT CHESS" />
-      <p>In Development — Part of The Sylph’s Adventure Series</p>
-      <div class="store-buttons">
-        <a href="https://play.google.com/store/apps/details?id=com.intentchess.app" target="_blank">
-          <img src="android.png" alt="Download for Android" />
-        </a>
-      </div>
-    </div>
-      
-    <div class="app">
-      <h2 class="animated-gradient-text">Critical Calligraphy Chanting</h2>
-      <img class="app-icon" src="critical.png" alt="Critical Calligraphy Chanting" />
-      <p>Challenge your mind with mystical puzzles!</p>
-      <div class="store-buttons">
-        <a href="https://play.google.com/store/apps/details?id=com.moto.kigou" target="_blank">
-          <img src="android.png" alt="Download for Android" />
-        </a>
-        <a href="https://apps.apple.com/jp/app/critical-calligraphy-chanting/id6667120015" target="_blank">
-          <img src="ios.svg" alt="Download for iOS" />
-        </a>
-      </div>
-    </div>
-
-    <div class="app">
-      <h2 class="animated-gradient-text">Ground to Air Slicer</h2>
-      <img class="app-icon" src="slicer.png" alt="Ground to Air Slicer" />
-      <p>Fast-paced slicing action to save the world!</p>
-      <div class="store-buttons">
-        <a href="https://play.google.com/store/apps/details?id=com.taikuuGAS" target="_blank">
-          <img src="android.png" alt="Download for Android" />
-        </a>
-        <a href="https://apps.apple.com/jp/app/ground-to-air-slicer/id6608967591" target="_blank">
-          <img src="ios.svg" alt="Download for iOS" />
-        </a>
-      </div>
-    </div>
-  </div>
-
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    document.body.style.backgroundImage = "url('jpgrey1.jpg')";
-    document.body.style.backgroundSize = "cover";
-    document.body.style.backgroundRepeat = "no-repeat";
-    document.body.style.backgroundAttachment = "fixed";
-  });
-</script>
-
-
-
-  
+  <header>
+    <h1>Games &amp; Utilities</h1>
+    <nav aria-label="Categories">
+      <a href="#games">Games</a>
+      <a href="#utilities">Utilities</a>
+    </nav>
+  </header>
+  <main>
+    <section id="games">
+      <h2>The Sylph’s Adventure Series</h2>
+      <article>
+        <div class="info">
+          <img src="media/chess-icon.webp" width="44" height="44" alt="">
+          <div>
+            <h3>Intent Chess</h3>
+            <p>Learn chess with AI arrows and safe move guides.</p>
+          </div>
+        </div>
+        <div class="stores">
+          <a href="https://play.google.com/store/apps/details?id=com.intentchess.app" target="_blank" rel="noopener" aria-label="Intent Chess — Google Play">Google Play</a>
+          <a href="https://apps.apple.com/jp/app/%E3%83%81%E3%82%A7%E3%82%B9ai-%E3%82%A4%E3%83%B3%E3%83%86%E3%83%B3%E3%83%88%E3%83%81%E3%82%A7%E3%82%B9-intent-chess/id6837947504" target="_blank" rel="noopener" aria-label="Intent Chess — App Store">App Store</a>
+        </div>
+        <div class="preview">
+          <img src="media/chess.webp" width="320" height="180" loading="lazy" alt="A chessboard with suggested moves">
+          <button hidden data-loop="media/chess-loop.webp" aria-label="Preview Intent Chess" aria-pressed="false">Play</button>
+        </div>
+      </article>
+      <article>
+        <div class="info">
+          <img src="media/chant-icon.webp" width="44" height="44" alt="">
+          <div>
+            <h3>Critical Calligraphy Chanting</h3>
+            <p>Fit magic blocks over the orange squares.</p>
+          </div>
+        </div>
+        <div class="stores">
+          <a href="https://play.google.com/store/apps/details?id=com.moto.kigou" target="_blank" rel="noopener" aria-label="Critical Calligraphy Chanting — Google Play">Google Play</a>
+          <a href="https://apps.apple.com/jp/app/critical-calligraphy-chanting/id6667120015" target="_blank" rel="noopener" aria-label="Critical Calligraphy Chanting — App Store">App Store</a>
+        </div>
+        <div class="preview">
+          <img src="media/chant.webp" width="320" height="180" loading="lazy" alt="Blue blocks and orange targets on a puzzle grid">
+          <button hidden data-loop="media/chant-loop.webp" aria-label="Preview Critical Calligraphy Chanting" aria-pressed="false">Play</button>
+        </div>
+      </article>
+      <article>
+        <div class="info">
+          <img src="media/slicer-icon.webp" width="44" height="44" alt="">
+          <div>
+            <h3>Ground to Air Slicer</h3>
+            <p>Slash airborne enemies as you soar through the clouds.</p>
+          </div>
+        </div>
+        <div class="stores">
+          <a href="https://play.google.com/store/apps/details?id=com.taikuuGAS" target="_blank" rel="noopener" aria-label="Ground to Air Slicer — Google Play">Google Play</a>
+          <a href="https://apps.apple.com/jp/app/ground-to-air-slicer/id6608967591" target="_blank" rel="noopener" aria-label="Ground to Air Slicer — App Store">App Store</a>
+        </div>
+        <div class="preview">
+          <img src="media/slicer.webp" width="320" height="180" loading="lazy" alt="A red sword slash in the clouds">
+          <button hidden data-loop="media/slicer-loop.webp" aria-label="Preview Ground to Air Slicer" aria-pressed="false">Play</button>
+        </div>
+      </article>
+      <article>
+        <div class="info">
+          <img src="media/battle-icon.webp" width="44" height="44" alt="">
+          <div>
+            <h3>Best Beast Battle</h3>
+            <p>Team up two fighters for automatic sword battles.</p>
+          </div>
+        </div>
+        <div class="stores">
+          <a href="https://store.steampowered.com/app/4945200/Best_Beast_Battle/" target="_blank" rel="noopener" aria-label="Best Beast Battle — View on Steam">View on Steam</a>
+        </div>
+        <div class="preview">
+          <img src="media/battle.webp" width="320" height="180" loading="lazy" alt="Two teams of swordsmen in an arena">
+          <button hidden data-loop="media/battle-loop.webp" aria-label="Preview Best Beast Battle" aria-pressed="false">Play</button>
+        </div>
+      </article>
+    </section>
+    <section id="utilities">
+      <h2>Utilities</h2>
+      <article>
+        <div class="info">
+          <img src="media/remote-icon.webp" width="44" height="44" alt="">
+          <div>
+            <h3>REMOREMO</h3>
+            <p>Zoom in and control your desktop from your iPhone.</p>
+          </div>
+        </div>
+        <div class="stores">
+          <a href="https://apps.apple.com/jp/app/remoremo/id6805786780" target="_blank" rel="noopener" aria-label="REMOREMO — App Store">App Store</a>
+        </div>
+        <div class="preview">
+          <img src="media/remote.webp" width="320" height="180" loading="lazy" alt="Remote desktop with touch controls">
+          <button hidden data-loop="media/remote-loop.webp" aria-label="Preview REMOREMO" aria-pressed="false">Play</button>
+        </div>
+      </article>
+    </section>
+  </main>
 </body>
 </html>
