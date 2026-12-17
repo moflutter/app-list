@@ -63,13 +63,12 @@ article {
 }
 
 .steam {
-  background: linear-gradient(120deg, #101b30, #195580);
-  color: white;
-  font-weight: bold;
-  font-size: 18px;
-  padding: 14px 28px;
+  background: #171d25;
   border-radius: 9px;
-  text-decoration: none;
+}
+
+.steam img {
+  padding: clamp(6px, 1.6vw, 9px) 20px;
 }
 
 a:focus-visible { outline: 3px solid #236bc1; outline-offset: 4px; }
